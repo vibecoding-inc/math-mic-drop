@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Mic Drop - Test Page</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .proof {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            border-left: 4px solid #fff;
+        }
+        .qed {
+            text-align: right;
+            font-size: 1.5em;
+            margin-top: 10px;
+        }
+        .test-section {
+            margin: 30px 0;
+        }
+        button {
+            background: white;
+            color: #667eea;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 0;
+        }
+        button:hover {
+            background: #f0f0f0;
+        }
+        #dynamic-content {
+            min-height: 50px;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+        .inline-qed {
+            font-size: 1.2em;
+            margin: 0 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Math Mic Drop Test Page 🎤⬇️</h1>
+        
+        <div class="test-section">
+            <h2>Static Content Test</h2>
+            <p>If the extension is working, all the symbols below should be replaced with 🎤⬇️</p>
+            
+            <div class="proof">
+                <p><strong>Theorem:</strong> The sum of two even numbers is even.</p>
+                <p><strong>Proof:</strong> Let a = 2m and b = 2n where m, n ∈ ℤ.<br>
+                Then a + b = 2m + 2n = 2(m + n).<br>
+                Since (m + n) ∈ ℤ, we conclude that a + b is even.</p>
+                <div class="qed">∎</div>
+            </div>
+
+            <div class="proof">
+                <p><strong>Theorem:</strong> √2 is irrational.</p>
+                <p><strong>Proof:</strong> (Proof by contradiction omitted for brevity)</p>
+                <div class="qed">■</div>
+            </div>
+
+            <div class="proof">
+                <p><strong>Lemma:</strong> Every positive integer has a unique prime factorization.</p>
+                <p><strong>Proof:</strong> (Proof omitted for brevity)</p>
+                <div class="qed">□</div>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h2>Inline Test</h2>
+            <p>Symbols can appear inline too: ∎ and ■ and □ - all should be mic drops!</p>
+        </div>
+
+        <div class="test-section">
+            <h2>Dynamic Content Test</h2>
+            <p>Click the button to add new content dynamically (simulates ChatGPT/Gemini behavior):</p>
+            <button onclick="addDynamicContent()">Add Proof with QED Symbol</button>
+            <button onclick="clearDynamicContent()">Clear Content</button>
+            <div id="dynamic-content"></div>
+        </div>
+
+        <div class="test-section">
+            <h2>Rapid Update Test</h2>
+            <p>This simulates rapidly updating content like in streaming responses:</p>
+            <button onclick="streamContent()">Start Streaming Proof</button>
+            <div id="stream-content"></div>
+        </div>
+    </div>
+
+    <script>
+        let proofCounter = 0;
+
+        function addDynamicContent() {
+            proofCounter++;
+            const symbols = ['∎', '■', '□'];
+            const randomSymbol = symbols[Math.floor(Math.random() * symbols.length)];
+            
+            const content = document.getElementById('dynamic-content');
+            const newProof = document.createElement('div');
+            newProof.className = 'proof';
+            newProof.innerHTML = `
+                <p><strong>Dynamic Proof #${proofCounter}:</strong></p>
+                <p>This proof was added dynamically at ${new Date().toLocaleTimeString()}</p>
+                <div class="qed">${randomSymbol}</div>
+            `;
+            content.appendChild(newProof);
+        }
+
+        function clearDynamicContent() {
+            document.getElementById('dynamic-content').innerHTML = '';
+            document.getElementById('stream-content').innerHTML = '';
+            proofCounter = 0;
+        }
+
+        function streamContent() {
+            const streamDiv = document.getElementById('stream-content');
+            streamDiv.innerHTML = '<div class="proof"><p><strong>Streaming Proof:</strong> ';
+            
+            const text = "Let's prove something interesting. First, assume P holds. Then Q follows from P. Finally, we conclude R. Therefore, our theorem is proven. ";
+            let index = 0;
+            
+            const interval = setInterval(() => {
+                if (index < text.length) {
+                    streamDiv.innerHTML += text[index];
+                    index++;
+                } else {
+                    const qedSymbols = ['∎', '■', '□'];
+                    const randomQED = qedSymbols[Math.floor(Math.random() * qedSymbols.length)];
+                    streamDiv.innerHTML += `<div class="qed">${randomQED}</div></div>`;
+                    clearInterval(interval);
+                }
+            }, 50);
+        }
+    </script>
+</body>
+</html>
